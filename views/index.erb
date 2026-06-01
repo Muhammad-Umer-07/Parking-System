@@ -1,0 +1,76 @@
+<!DOCTYPE html> <!-- Tell the browser this is an HTML5 document -->
+<html lang="en"> <!-- Start the HTML content and set the language to English -->
+<head> <!-- Head section contains metadata and styles -->
+    <meta charset="UTF-8"> <!-- Use standard character encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Make it responsive on mobile -->
+    <title>Parking Lot System</title> <!-- The title shown in the browser tab -->
+    <style> /* Start our CSS for a premium dark-mode look */
+        body { background: #121212; color: #e0e0e0; font-family: 'Inter', sans-serif; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; } /* Main body styles */
+        h1 { color: #bb86fc; margin-bottom: 30px; } /* Header color and spacing */
+        .container { width: 100%; max-width: 900px; } /* Centered container width */
+        .status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px; } /* Grid layout for slots */
+        .slot-card { background: #1e1e1e; padding: 20px; border-radius: 12px; border: 1px solid #333; transition: transform 0.2s; } /* Individual slot card styles */
+        .slot-card:hover { transform: translateY(-5px); border-color: #bb86fc; } /* Hover effect */
+        .slot-card.occupied { border-left: 5px solid #cf6679; } /* Red indicator for occupied slots */
+        .slot-card.free { border-left: 5px solid #03dac6; } /* Green indicator for free slots */
+        .forms-container { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 20px; } /* Container for input forms */
+        .form-section { background: #1e1e1e; padding: 20px; border-radius: 12px; border: 1px solid #333; min-width: 300px; } /* Individual form section styles */
+        input, select, button { padding: 10px; border-radius: 6px; border: 1px solid #444; background: #2c2c2c; color: white; margin: 5px 0; width: 100%; box-sizing: border-box; } /* Form input styles */
+        button { background: #bb86fc; color: #121212; font-weight: bold; cursor: pointer; border: none; } /* Action button styles */
+        button:hover { background: #9965f4; } /* Button hover effect */
+        .alert { background: #2c2c2c; padding: 15px; border-radius: 8px; border: 1px solid #bb86fc; color: #bb86fc; margin-bottom: 20px; text-align: center; } /* Message alert styles */
+        .tag { font-size: 0.8rem; padding: 2px 8px; border-radius: 20px; background: #333; color: #aaa; } /* Small labels for sizes */
+    </style> <!-- End the CSS styles -->
+</head> <!-- End the head section -->
+<body> <!-- The visible part of the website starts here -->
+    <h1>Parking Lot Management</h1> <!-- Main heading -->
+
+    <% if @message %> <!-- Check if there is a message to show the user -->
+        <div class="alert"><%= @message %></div> <!-- Display the alert message -->
+    <% end %> <!-- End the message check -->
+
+    <div class="container"> <!-- Start the main content wrapper -->
+        <div class="status-grid"> <!-- Wrapper for the slot cards -->
+            <% @status.each do |slot| %> <!-- Loop through every slot in the parking lot -->
+                <div class="slot-card <%= slot[:status].downcase %>"> <!-- Create a card with a class based on status -->
+                    <strong>Slot #<%= slot[:slot_id] %></strong> <span class="tag"><%= slot[:size].to_s.capitalize %></span> <!-- Slot number and size -->
+                    <p style="margin: 10px 0 0 0;">Status: <%= slot[:status] %></p> <!-- Current status text -->
+                    <% if slot[:status] == "Occupied" %> <!-- If a car is parked here... -->
+                        <p style="margin: 5px 0 0 0; color: #cf6679;">Vehicle: <%= slot[:vehicle] %></p> <!-- Show the license plate -->
+                        <form action="/release" method="post" style="margin-top: 10px;"> <!-- Small form to release this specific slot -->
+                            <input type="hidden" name="slot_id" value="<%= slot[:slot_id] %>"> <!-- Secretly send the slot ID -->
+                            <button type="submit" style="background: #cf6679; color: white;">Release</button> <!-- Red release button -->
+                        </form> <!-- End release form -->
+                    <% end %> <!-- End occupied check -->
+                </div> <!-- End individual slot card -->
+            <% end %> <!-- End the slot loop -->
+        </div> <!-- End the status grid -->
+
+        <div class="forms-container"> <!-- Section for administrative forms -->
+            <div class="form-section"> <!-- Section for parking a car -->
+                <h3>Park a Vehicle</h3> <!-- Form heading -->
+                <form action="/park" method="post"> <!-- Form submits to the /park route -->
+                    <label>License Plate:</label> <!-- Label for plate input -->
+                    <input type="text" name="plate" required placeholder="e.g. ABC-123"> <!-- Plate text box -->
+                    <label>Vehicle Size:</label> <!-- Label for size dropdown -->
+                    <select name="size"> <!-- Dropdown for choosing size -->
+                        <option value="small">Small</option> <!-- Option for small -->
+                        <option value="medium">Medium</option> <!-- Option for medium -->
+                        <option value="large">Large</option> <!-- Option for large -->
+                    </select> <!-- End size dropdown -->
+                    <button type="submit">Park Vehicle</button> <!-- Submit button -->
+                </form> <!-- End park form -->
+            </div> <!-- End park section -->
+
+            <div class="form-section"> <!-- Section for manually releasing a slot -->
+                <h3>Manual Release</h3> <!-- Form heading -->
+                <form action="/release" method="post"> <!-- Form submits to /release route -->
+                    <label>Slot ID:</label> <!-- Label for ID input -->
+                    <input type="number" name="slot_id" required placeholder="e.g. 1"> <!-- Number box for slot ID -->
+                    <button type="submit" style="background: #03dac6;">Release Slot</button> <!-- Light green release button -->
+                </form> <!-- End manual release form -->
+            </div> <!-- End manual release section -->
+        </div> <!-- End forms container -->
+    </div> <!-- End container div -->
+</body> <!-- End body -->
+</html> <!-- End HTML document -->
