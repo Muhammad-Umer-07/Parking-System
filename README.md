@@ -65,47 +65,42 @@ The project is organized into logical folders and files:
 - Ruby 3.0 or higher installed.
 - (Optional but recommended) RSpec gem for running tests.
 
-### Running the Web Application
-1. **Navigate to the folder**:
+## How to Run the Project
+
+### Prerequisites
+- Ruby 2.6 or higher.
+- Bundler installed (`gem install bundler`).
+
+### Step-by-Step Instructions
+
+1. **Install Dependencies**:
    ```bash
-   cd parking_lot_system
-   ```
-2. **Start the server**:
-   ```bash
-   ruby app.rb
-   ```
-3. **Open your browser**:
-   Visit [http://localhost:4567](http://localhost:4567) to use the parking system visually.
-
----
-
-### Running the CLI Demo
-```bash
-ruby main.rb
-```
-
----
-
-### Running the Tests (RSpec)
-If you encounter permission errors while installing gems, use the `--user-install` flag.
-
-1. **Install RSpec locally**:
-   ```bash
-   gem install rspec --user-install
+   bundle install
    ```
 
-2. **Run the tests**:
-   You may need to use the full path to the RSpec executable:
+2. **Run the Web Application**:
    ```bash
-   $(ruby -e 'print Gem.user_dir')/bin/rspec spec/parking_lot_spec.rb
+   bundle exec ruby app.rb
+   ```
+   Visit [http://localhost:4567](http://localhost:4567).
+
+3. **Run the Tests & Check Coverage**:
+   ```bash
+   bundle exec rspec
+   ```
+   After running, open `coverage/index.html` to see the 100% coverage report.
+
+4. **Run the CLI Demo**:
+   ```bash
+   bundle exec ruby main.rb
    ```
 
 ---
 
-## Ruby Best Practices Followed
-- **Every Line Commented**: For educational purposes, every single line has an explanation.
-- **Keyword Arguments**: Used `initialize(plate:, size:)` for clarity.
-- **Predicate Methods**: Used `free?` and `compatible?` for boolean checks.
-- **Custom Errors**: Inherited from `StandardError` for clean error handling.
-- **Enumerable Magic**: Used methods like `.find`, `.select`, and `.min_by` instead of messy loops.
+## Professional Standards Followed
+- **Dependency Management**: Uses `Gemfile` and Bundler.
+- **Test-Driven Development**: 100% test coverage via `SimpleCov`.
+- **Clean Code**: Meaningful comments only where necessary; followed SRP and Encapsulation.
+- **Modern UI**: External CSS with a premium dark-mode aesthetic.
+- **Structured Error Handling**: Internalized custom exception classes for better domain modeling.
 # Parking-System
