@@ -1,0 +1,10 @@
+<div class="slot-card <%= slot[:status].downcase %>">
+    <strong>Slot #<%= slot[:slot_id] %></strong> 
+    <span class="tag"><%= slot[:size].to_s.capitalize %></span>
+    <p class="slot-status">Status: <%= slot[:status] %></p>
+
+    <% if slot[:status] == ParkingLot::OCCUPIED_STATUS %>
+        <p class="slot-vehicle">Vehicle: <%= slot[:vehicle] %></p>
+        <%= erb(:_release_form, locals: { slot_id: slot[:slot_id] }) %>
+    <% end %>
+</div>

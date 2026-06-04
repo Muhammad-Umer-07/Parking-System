@@ -1,0 +1,16 @@
+<div class="form-section">
+    <h3>Park a Vehicle</h3>
+    <form action="/park" method="post">
+        <label>License Plate</label>
+        <input type="text" name="plate" required placeholder="e.g. ABC-123">
+        
+        <label>Vehicle Size</label>
+        <select name="size">
+            <% Vehicle::SIZES.each do |size| %>
+                <option value="<%= size %>"><%= size.to_s.capitalize %></option>
+            <% end %>
+        </select>
+        
+        <button type="submit">Park Vehicle</button>
+    </form>
+</div>

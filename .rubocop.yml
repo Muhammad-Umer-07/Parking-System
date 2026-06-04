@@ -1,0 +1,10 @@
+Metrics/BlockLength:
+  AllowedMethods:
+    - describe
+    - context
+
+AllCops:
+  Exclude:
+    - 'vendor/**/*'
+    - 'coverage/**/*'
+    - '.bundle/**/*'

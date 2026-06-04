@@ -1,0 +1,25 @@
+# bundler
+vendor/bundle/*
+
+.DS_Store
+
+# logs
+log/*
+tmp/*
+
+# environment
+.env
+
+# mac files
+.DS_Store
+
+# node (if used)
+node_modules/
+
+# coverage / test
+coverage/*
+
+.bundle/*
+
+# rails cache
+storage/*
